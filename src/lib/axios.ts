@@ -1,6 +1,7 @@
 import axios from 'axios';
 import * as SecureStore from 'expo-secure-store';
 import { Platform } from 'react-native';
+import { API_BASE_URL } from '@/lib/api-config';
 
 const TOKEN_KEY = 'bat_token';
 let cachedToken: string | null = null;
@@ -51,7 +52,7 @@ export async function getAuthToken(): Promise<string | null> {
 }
 
 export const api = axios.create({
-  baseURL: process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:4000',
+  baseURL: API_BASE_URL,
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',

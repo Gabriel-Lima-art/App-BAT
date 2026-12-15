@@ -17,6 +17,7 @@ import Botao from '@/components/ui/botao';
 import { FormInput } from '@/components/ui/input';
 import { FormPassInput } from '@/components/ui/inputsenha';
 import { useTheme } from '@/hooks/use-theme';
+import { API_BASE_URL } from '@/lib/api-config';
 import { api, setAuthToken } from '@/lib/axios';
 
 interface LoginResponse {
@@ -49,6 +50,9 @@ function extractErrorMessage(error: unknown): string {
     if (typeof data?.erro === 'string') return data.erro;
     if (Array.isArray(data?.message)) return data.message[0];
     if (typeof data?.message === 'string') return data.message;
+    if (!error.response) {
+      return `Não foi possível conectar à API (${API_BASE_URL}). Verifique se o endereço está acessível pelo aparelho.`;
+    }
   }
   if (error instanceof Error && error.message) {
     return error.message;

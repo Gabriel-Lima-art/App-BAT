@@ -21,10 +21,12 @@ Aplicativo multiplataforma do BAT (Busca de Ativos Tijuca), desenvolvido com Exp
 Crie `bat-app/.env` e configure a URL da API:
 
 ```env
-EXPO_PUBLIC_API_URL=http://localhost:3003
+EXPO_PUBLIC_API_URL=http://10.0.2.2:3003
 ```
 
-Em um dispositivo físico, substitua `localhost` pelo endereço IP do computador que executa a API. O dispositivo e o servidor precisam estar na mesma rede, e a porta da API deve estar acessível.
+O exemplo usa o emulador Android. Em um aparelho físico, use o IP local do computador que executa a API; o aparelho e o servidor precisam estar na mesma rede e a porta da API acessível. Não use `localhost` no app móvel: ele aponta para o próprio aparelho.
+
+Para APKs criados com EAS, configure `EXPO_PUBLIC_API_URL` também no ambiente EAS usado pelo perfil de build e gere um novo APK. O arquivo `.env` local não é incluído no repositório. Para distribuir o app fora da rede local, use uma API publicada com HTTPS.
 
 ## Executar
 

@@ -1,5 +1,8 @@
 import { fetch as expoFetch } from 'expo/fetch';
+import { API_BASE_URL } from '@/lib/api-config';
 import { clearAuthSession } from '@/lib/axios';
+
+export { API_BASE_URL };
 
 export interface Ativo {
   idativos: number | string;
@@ -55,12 +58,6 @@ export interface NovoAtivo {
 }
 
 export const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024;
-
-// Configure EXPO_PUBLIC_API_URL for the mobile app. The fallback mirrors the
-// current VITE_API_URL in the web project's .env for local development.
-export const API_BASE_URL = (
-  process.env.EXPO_PUBLIC_API_URL?.trim() || 'http://10.10.104.82:3003'
-).replace(/\/+$/, '');
 
 type ApiRequestInit = Omit<RequestInit, 'headers'> & {
   headers?: Record<string, string>;
